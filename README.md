@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Academicel — AI-Powered Academic Research Platform
 
-## Getting Started
+> Discover, understand, and organize high-quality academic content with the power of AI.
 
-First, run the development server:
+Academicel is a world-class AI-powered academic research platform that helps students, researchers, engineers, and developers instantly find, understand, organize, and download high-quality academic content from across the internet.
+
+---
+
+## ✨ Features
+
+- **AI Research Copilot** — Ask complex research questions in natural language
+- **Multi-Source Search** — arXiv, Semantic Scholar, CrossRef, YouTube, and more
+- **AI Summaries** — Instant AI-generated summaries with streaming responses
+- **PDF Library** — Preview, download, and annotate research papers
+- **YouTube Learning** — AI-powered video analysis with key timestamps
+- **Citation Generator** — APA, MLA, Chicago, Harvard, BibTeX formats
+- **Research Workspace** — Collections, notes, and organized research library
+- **AI Chat Assistant** — Conversational research copilot
+- **Dark / Light Mode** — Premium UI in both themes
+- **Command Palette** — Cmd/Ctrl+K quick navigation
+
+---
+
+## 🚀 Quick Start
 
 ```bash
+git clone https://github.com/yourname/academicel.git
+cd academicel
+npm install
+cp .env.example .env.local
+# Fill in your API keys
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🔑 Environment Variables
 
-## Learn More
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `ANTHROPIC_API_KEY` | Recommended | Claude AI for summaries & chat |
+| `YOUTUBE_API_KEY` | Optional | YouTube video results |
+| `SEMANTIC_SCHOLAR_API_KEY` | Optional | Higher SS API rate limits |
+| `TAVILY_API_KEY` | Optional | Enhanced web search |
 
-To learn more about Next.js, take a look at the following resources:
+**Without API keys:** Works with rich demo data for development.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🏗️ Architecture
 
-## Deploy on Vercel
+```
+src/
+├── app/
+│   ├── page.tsx              # Landing page
+│   ├── search/page.tsx       # Search experience  
+│   ├── dashboard/page.tsx    # Research workspace
+│   └── api/
+│       ├── search/route.ts   # Multi-source search
+│       └── ai/chat/route.ts  # Streaming AI chat
+├── components/
+│   ├── ai/                   # AI chat UI
+│   ├── landing/              # Landing sections
+│   ├── layout/               # Navbar, Footer
+│   ├── search/               # Search components
+│   └── ui/                   # Core primitives
+├── lib/
+│   ├── api/search.ts         # arXiv + SS + YouTube
+│   ├── api/ai.ts             # Claude AI integration
+│   └── constants.ts          # App config
+└── store/useSearchStore.ts   # Zustand state
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🚢 Deployment
+
+```bash
+# Vercel (recommended)
+npm install -g vercel && vercel
+
+# Production build
+npm run build && npm start
+```
+
+---
+
+## 📄 License
+
+MIT — Built with ❤️ for the research community.
