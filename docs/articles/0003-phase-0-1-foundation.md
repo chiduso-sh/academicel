@@ -1,6 +1,6 @@
 # 0003 · Phase 0.1: the server foundation
 
-**PR:** Phase 0, PR 0.1 · **Date:** 2026-12-05
+**PR:** [#3](https://github.com/chiduso-sh/academicel/pull/3), Phase 0, PR 0.1 · **Date:** 2026-12-05
 
 ## The problem
 
