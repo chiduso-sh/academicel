@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/w1yFRp3q+/FtnewBvC3Dgx4ffSE</id>
+  <title>arXiv Query: search_query=all:transformers AND all:long AND all:context&amp;id_list=&amp;start=0&amp;max_results=2</title>
+  <updated>2026-12-05T18:15:06Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:transformers+AND+(all:long+AND+all:context)&amp;start=0&amp;max_results=2&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>2</opensearch:itemsPerPage>
+  <opensearch:totalResults>2557</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2503.10589v1</id>
+    <title>Long Context Tuning for Video Generation</title>
+    <updated>2025-03-13T17:40:07Z</updated>
+    <link href="https://arxiv.org/abs/2503.10589v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.10589v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent advances in video generation can produce realistic, minute-long single-shot videos with scalable diffusion transformers. However, real-world narrative videos require multi-shot scenes with visual and dynamic consistency across shots. In this work, we introduce Long Context Tuning (LCT), a training paradigm that expands the context window of pre-trained single-shot video diffusion models to learn scene-level consistency directly from data. Our method expands full attention mechanisms from individual shots to encompass all shots within a scene, incorporating interleaved 3D position embedding and an asynchronous noise strategy, enabling both joint and auto-regressive shot generation without additional parameters. Models with bidirectional attention after LCT can further be fine-tuned with context-causal attention, facilitating auto-regressive generation with efficient KV-cache. Experiments demonstrate single-shot models after LCT can produce coherent multi-shot scenes and exhibit emerging capabilities, including compositional generation and interactive shot extension, paving the way for more practical visual content creation. See https://guoyww.github.io/projects/long-context-video/ for more details.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-13T17:40:07Z</published>
+    <arxiv:comment>Project Page: https://guoyww.github.io/projects/long-context-video/</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Yuwei Guo</name>
+    </author>
+    <author>
+      <name>Ceyuan Yang</name>
+    </author>
+    <author>
+      <name>Ziyan Yang</name>
+    </author>
+    <author>
+      <name>Zhibei Ma</name>
+    </author>
+    <author>
+      <name>Zhijie Lin</name>
+    </author>
+    <author>
+      <name>Zhenheng Yang</name>
+    </author>
+    <author>
+      <name>Dahua Lin</name>
+    </author>
+    <author>
+      <name>Lu Jiang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2410.04803v4</id>
+    <title>Timer-XL: Long-Context Transformers for Unified Time Series Forecasting</title>
+    <updated>2025-03-02T11:22:35Z</updated>
+    <link href="https://arxiv.org/abs/2410.04803v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.04803v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present Timer-XL, a causal Transformer for unified time series forecasting. To uniformly predict multidimensional time series, we generalize next token prediction, predominantly adopted for 1D token sequences, to multivariate next token prediction. The paradigm formulates various forecasting tasks as a long-context prediction problem. We opt for decoder-only Transformers that capture causal dependencies from varying-length contexts for unified forecasting, making predictions on non-stationary univariate time series, multivariate series with complicated dynamics and correlations, as well as covariate-informed contexts that include exogenous variables. Technically, we propose a universal TimeAttention to capture fine-grained intra- and inter-series dependencies of flattened time series tokens (patches), which is further enhanced by deft position embedding for temporal causality and variable equivalence. Timer-XL achieves state-of-the-art performance across task-specific forecasting benchmarks through a unified approach. Based on large-scale pre-training, Timer-XL achieves state-of-the-art zero-shot performance, making it a promising architecture for pre-trained time series models. Code is available at this repository: https://github.com/thuml/Timer-XL.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-07T07:27:39Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Yong Liu</name>
+    </author>
+    <author>
+      <name>Guo Qin</name>
+    </author>
+    <author>
+      <name>Xiangdong Huang</name>
+    </author>
+    <author>
+      <name>Jianmin Wang</name>
+    </author>
+    <author>
+      <name>Mingsheng Long</name>
+    </author>
+  </entry>
+</feed>
