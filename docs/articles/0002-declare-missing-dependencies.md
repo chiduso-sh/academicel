@@ -1,6 +1,6 @@
 # 0002 · Declare the packages master already imports
 
-**PR:** fix for the failing Vercel build · **Date:** 2026-12-05
+**PR:** [#2](https://github.com/chiduso-sh/academicel/pull/2), fix for the failing Vercel build · **Date:** 2026-12-05
 
 ## The problem
 
