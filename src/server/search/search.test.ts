@@ -111,6 +111,56 @@ describe("searchWorks", () => {
     expect(seen).toEqual(["arxiv", "openalex"]);
   });
 
+  it("sends one early snapshot when the primary source answers first", async () => {
+    const onPartial = vi.fn();
+    const out = await searchWorks(
+      "q",
+      deps({
+        adapters: [
+          adapter("openalex", { works: [work("openalex", 1)], delayMs: 0 }),
+          adapter("arxiv", { works: [work("arxiv", 1)], delayMs: 40 }),
+        ],
+        onPartial,
+      }),
+    );
+    expect(onPartial).toHaveBeenCalledTimes(1);
+    expect(onPartial.mock.calls[0][0].map((w: Work) => w.id)).toEqual(["openalex:1"]);
+    expect(out.works.map((w) => w.id)).toEqual(["openalex:1", "arxiv:1"]);
+  });
+
+  it("includes sources that beat the primary in the early snapshot", async () => {
+    const onPartial = vi.fn();
+    await searchWorks(
+      "q",
+      deps({
+        adapters: [
+          adapter("openalex", { works: [work("openalex", 1)], delayMs: 30 }),
+          adapter("arxiv", { works: [work("arxiv", 1)], delayMs: 0 }),
+          adapter("youtube", { works: [work("youtube", 1)], delayMs: 80 }),
+        ],
+        onPartial,
+      }),
+    );
+    expect(onPartial.mock.calls[0][0].map((w: Work) => w.id)).toEqual(["openalex:1", "arxiv:1"]);
+  });
+
+  it("sends no early snapshot when the primary is last, failed, or the answer is cached", async () => {
+    const onPartial = vi.fn();
+    await searchWorks(
+      "q",
+      deps({ adapters: [adapter("openalex", { delayMs: 30 }), adapter("arxiv", { delayMs: 0 })], onPartial }),
+    );
+    await searchWorks(
+      "q",
+      deps({ adapters: [adapter("openalex", { fail: true }), adapter("arxiv", { delayMs: 30 })], onPartial }),
+    );
+    const cache = memoryCache();
+    const twoSources = [adapter("openalex", {}), adapter("arxiv", { delayMs: 20 })];
+    await searchWorks("q", deps({ adapters: twoSources, cache: cache.store }));
+    await searchWorks("q", deps({ adapters: twoSources, cache: cache.store, onPartial }));
+    expect(onPartial).not.toHaveBeenCalled();
+  });
+
   it("stops upstream calls when the client goes away", async () => {
     const controller = new AbortController();
     const d = deps({ adapters: [adapter("openalex", { delayMs: 5_000 })], signal: controller.signal });

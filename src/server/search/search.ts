@@ -17,8 +17,9 @@ import type { Work } from "./work";
  * de-duplicate, write the cache.
  *
  * A failed or slow source becomes a "failed" status; it never fails the
- * search. `onSource` fires as each source settles, so the streamed route in
- * Phase 0.3 can send `source:done` events as they happen.
+ * search. `onSource` fires as each source settles, so the streamed route can
+ * send `source:done` events as they happen, and `onPartial` fires once with an
+ * early snapshot when the primary source answers before the others (ADR-0003).
  */
 
 export interface SearchDeps {
@@ -30,6 +31,11 @@ export interface SearchDeps {
   /** The request's signal, so a client that leaves stops the upstream calls. */
   signal?: AbortSignal;
   onSource?: (status: SourceStatus) => void;
+  /**
+   * Called at most once, when the primary source (the first adapter) settles
+   * while others are still running, with the merged results so far.
+   */
+  onPartial?: (works: Work[]) => void;
 }
 
 export interface SearchOutcome {
@@ -87,10 +93,18 @@ export async function searchWorks(query: string, deps: SearchDeps): Promise<Sear
     }
   }
 
+  const soFar: (Work[] | undefined)[] = deps.adapters.map(() => undefined);
+  let remaining = deps.adapters.length;
+
   const settled = await Promise.all(
-    deps.adapters.map(async (adapter) => {
+    deps.adapters.map(async (adapter, i) => {
       const result = await runSource(adapter, query, deps);
+      soFar[i] = result.works;
+      remaining--;
       deps.onSource?.(result.status);
+      if (i === 0 && remaining > 0 && result.status.status === "ok") {
+        deps.onPartial?.(mergeSourceResults(soFar.filter((w): w is Work[] => w !== undefined)));
+      }
       return result;
     }),
   );

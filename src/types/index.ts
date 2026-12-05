@@ -47,17 +47,6 @@ export interface SearchFilters {
   sortBy?: "relevance" | "date" | "citations" | "readTime";
 }
 
-export interface SearchResponse {
-  query: string;
-  results: SearchResult[];
-  totalCount: number;
-  aiSummary?: string;
-  followUpQuestions?: string[];
-  relatedTopics?: string[];
-  sources?: string[];
-  processingTimeMs?: number;
-}
-
 export interface AIMessage {
   id: string;
   role: "user" | "assistant" | "system";

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useCallback, Suspense } from "react";
+import React, { useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -16,6 +16,7 @@ import { AIChat } from "@/components/ai/AIChat";
 import { Badge } from "@/components/ui/badge";
 import { useSearchStore } from "@/store/useSearchStore";
 import { TRENDING_TOPICS } from "@/lib/constants";
+import { SearchRequestError, streamSearch } from "@/lib/search-stream";
 import type { SearchResult } from "@/types";
 
 function SearchPageContent() {
@@ -25,50 +26,28 @@ function SearchPageContent() {
   const {
     results,
     isLoading,
-    aiSummary,
-    setResults,
-    setLoading,
-    setAiSummary,
-    setFollowUpQuestions,
-    setRelatedTopics,
-    setTotalCount,
-    setStreaming,
-    resetSearch,
+    error,
+    startSearch,
+    applySearchEvent,
+    setSearchError,
     addRecentSearch,
     filters,
-    query: storedQuery,
-    setQuery,
   } = useSearchStore();
 
-  const doSearch = useCallback(
-    async (q: string) => {
-      if (!q.trim()) return;
-      resetSearch();
-      setLoading(true);
-      setQuery(q);
-      addRecentSearch(q);
-
-      try {
-        const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
-        if (!res.ok) throw new Error("Search failed");
-        const data = await res.json();
-        setResults(data.results || []);
-        setAiSummary(data.aiSummary || "");
-        setFollowUpQuestions(data.followUpQuestions || []);
-        setRelatedTopics(data.relatedTopics || []);
-        setTotalCount(data.totalCount || 0);
-      } catch (err) {
-        console.error("Search error:", err);
-      } finally {
-        setLoading(false);
-      }
-    },
-    [resetSearch, setLoading, setQuery, addRecentSearch, setResults, setAiSummary, setFollowUpQuestions, setRelatedTopics, setTotalCount]
-  );
-
+  // One stream per query. A new query (or leaving the page) aborts the old
+  // stream, so a slow earlier search can never overwrite a newer one.
   useEffect(() => {
-    if (query) doSearch(query);
-  }, [query, doSearch]);
+    const q = query?.trim();
+    if (!q) return;
+    const controller = new AbortController();
+    startSearch(q);
+    addRecentSearch(q);
+    streamSearch(q, { signal: controller.signal, onEvent: applySearchEvent }).catch((err: unknown) => {
+      if (controller.signal.aborted) return;
+      setSearchError(err instanceof SearchRequestError ? err.message : "Search failed. Please try again.");
+    });
+    return () => controller.abort();
+  }, [query, startSearch, addRecentSearch, applySearchEvent, setSearchError]);
 
   const handleFollowUp = (q: string) => {
     window.location.href = `/search?q=${encodeURIComponent(q)}`;
@@ -144,7 +123,13 @@ function SearchPageContent() {
                 ))}
               </AnimatePresence>
 
-              {filteredResults.length === 0 && !isLoading && (
+              {error && (
+                <p role="alert" className="text-center py-16 text-muted-foreground">
+                  {error}
+                </p>
+              )}
+
+              {filteredResults.length === 0 && !isLoading && !error && (
                 <div className="text-center py-16 text-muted-foreground">
                   <Database className="h-12 w-12 mx-auto mb-4 opacity-30" />
                   <p className="font-medium mb-1">No results found</p>
