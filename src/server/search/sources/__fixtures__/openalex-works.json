@@ -1,0 +1,887 @@
+{
+ "meta": {
+  "count": 237085,
+  "page": 1,
+  "per_page": 4,
+  "cost_usd": 0.001
+ },
+ "results": [
+  {
+   "id": "https://openalex.org/W2296573691",
+   "doi": "https://doi.org/10.1016/j.paid.2016.02.085",
+   "display_name": "Mediating role of self-esteem on the relationship between mindfulness, anxiety, and depression",
+   "publication_date": "2016-03-07",
+   "publication_year": 2016,
+   "authorships": [
+    {
+     "author_position": "first",
+     "author": {
+      "display_name": "Badri Bajaj"
+     },
+     "institutions": [
+      {
+       "display_name": "Jaypee Institute of Information Technology"
+      }
+     ]
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "display_name": "Richard W. Robins"
+     },
+     "institutions": [
+      {
+       "display_name": "University of California, Davis"
+      }
+     ]
+    },
+    {
+     "author_position": "last",
+     "author": {
+      "display_name": "Neerja Pande"
+     },
+     "institutions": [
+      {
+       "display_name": "Indian Institute of Management Lucknow"
+      }
+     ]
+    }
+   ],
+   "primary_location": {
+    "id": "doi:10.1016/j.paid.2016.02.085",
+    "doi": "https://doi.org/10.1016/j.paid.2016.02.085",
+    "is_oa": false,
+    "landing_page_url": "https://doi.org/10.1016/j.paid.2016.02.085",
+    "pdf_url": null,
+    "source": {
+     "id": "https://openalex.org/S151331055",
+     "display_name": "Personality and Individual Differences",
+     "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Personality and Individual Differences",
+    "raw_type": "journal-article"
+   },
+   "best_oa_location": null,
+   "open_access": {
+    "is_oa": false,
+    "oa_status": "closed",
+    "oa_url": null,
+    "any_repository_has_fulltext": false
+   },
+   "cited_by_count": 272,
+   "abstract_inverted_index": null,
+   "ids": {
+    "openalex": "https://openalex.org/W2296573691",
+    "doi": "https://doi.org/10.1016/j.paid.2016.02.085",
+    "mag": "2296573691"
+   },
+   "type": "article"
+  },
+  {
+   "id": "https://openalex.org/W1492810681",
+   "doi": "https://doi.org/10.1016/j.concog.2015.09.001",
+   "display_name": "Mindfulness, anxiety, and high-stakes mathematics performance in the laboratory and classroom",
+   "publication_date": "2015-09-12",
+   "publication_year": 2015,
+   "authorships": [
+    {
+     "author_position": "first",
+     "author": {
+      "display_name": "David B. Bellinger"
+     },
+     "institutions": [
+      {
+       "display_name": "University of Louisville"
+      }
+     ]
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "display_name": "Marci S. DeCaro"
+     },
+     "institutions": [
+      {
+       "display_name": "University of Louisville"
+      }
+     ]
+    },
+    {
+     "author_position": "last",
+     "author": {
+      "display_name": "Patricia A. S. Ralston"
+     },
+     "institutions": [
+      {
+       "display_name": "University of Louisville"
+      }
+     ]
+    }
+   ],
+   "primary_location": {
+    "id": "doi:10.1016/j.concog.2015.09.001",
+    "doi": "https://doi.org/10.1016/j.concog.2015.09.001",
+    "is_oa": false,
+    "landing_page_url": "https://doi.org/10.1016/j.concog.2015.09.001",
+    "pdf_url": null,
+    "source": {
+     "id": "https://openalex.org/S75102731",
+     "display_name": "Consciousness and Cognition",
+     "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Consciousness and Cognition",
+    "raw_type": "journal-article"
+   },
+   "best_oa_location": null,
+   "open_access": {
+    "is_oa": false,
+    "oa_status": "closed",
+    "oa_url": null,
+    "any_repository_has_fulltext": false
+   },
+   "cited_by_count": 203,
+   "abstract_inverted_index": null,
+   "ids": {
+    "openalex": "https://openalex.org/W1492810681",
+    "doi": "https://doi.org/10.1016/j.concog.2015.09.001",
+    "mag": "1492810681",
+    "pmid": "https://pubmed.ncbi.nlm.nih.gov/26372885"
+   },
+   "type": "article"
+  },
+  {
+   "id": "https://openalex.org/W2997389544",
+   "doi": "https://doi.org/10.1097/jcn.0000000000000630",
+   "display_name": "Mindfulness, Anxiety Symptoms, and Quality of Life in Heart Failure",
+   "publication_date": "2020-01-06",
+   "publication_year": 2020,
+   "authorships": [
+    {
+     "author_position": "first",
+     "author": {
+      "display_name": "Kaitlyn Rechenberg"
+     },
+     "institutions": [
+      {
+       "display_name": "University of South Florida"
+      }
+     ]
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "display_name": "Lakeshia Cousin"
+     },
+     "institutions": [
+      {
+       "display_name": "University of South Florida"
+      }
+     ]
+    },
+    {
+     "author_position": "last",
+     "author": {
+      "display_name": "Laura S. Redwine"
+     },
+     "institutions": [
+      {
+       "display_name": "University of South Florida"
+      }
+     ]
+    }
+   ],
+   "primary_location": {
+    "id": "doi:10.1097/jcn.0000000000000630",
+    "doi": "https://doi.org/10.1097/jcn.0000000000000630",
+    "is_oa": false,
+    "landing_page_url": "https://doi.org/10.1097/jcn.0000000000000630",
+    "pdf_url": null,
+    "source": {
+     "id": "https://openalex.org/S132854162",
+     "display_name": "The Journal of Cardiovascular Nursing",
+     "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Journal of Cardiovascular Nursing",
+    "raw_type": "journal-article"
+   },
+   "best_oa_location": {
+    "id": "pmh:oai:pubmedcentral.nih.gov:7299746",
+    "doi": null,
+    "is_oa": true,
+    "landing_page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7299746/",
+    "pdf_url": null,
+    "source": {
+     "id": "https://openalex.org/S2764455111",
+     "display_name": "PubMed Central",
+     "issn_l": null,
+     "issn": null,
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [],
+     "host_organization": "https://openalex.org/I1299303238",
+     "host_organization_name": "National Institutes of Health",
+     "host_organization_lineage": [
+      "https://openalex.org/I1299303238"
+     ],
+     "host_organization_lineage_names": [],
+     "type": "repository"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "acceptedVersion",
+    "is_accepted": true,
+    "is_published": false,
+    "raw_source_name": "J Cardiovasc Nurs",
+    "raw_type": "Text"
+   },
+   "open_access": {
+    "is_oa": true,
+    "oa_status": "green",
+    "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7299746/",
+    "any_repository_has_fulltext": true
+   },
+   "cited_by_count": 30,
+   "abstract_inverted_index": {
+    "65": [
+     121
+    ],
+    "70": [
+     97,
+     114
+    ],
+    "BACKGROUND:": [
+     0
+    ],
+    "An": [
+     1
+    ],
+    "estimated": [
+     2
+    ],
+    "6.5": [
+     3
+    ],
+    "million": [
+     4
+    ],
+    "American": [
+     5
+    ],
+    "adults": [
+     6
+    ],
+    "live": [
+     7
+    ],
+    "with": [
+     8,
+     33,
+     37,
+     58,
+     80,
+     116,
+     165,
+     180,
+     198,
+     211
+    ],
+    "heart": [
+     9
+    ],
+    "failure": [
+     10
+    ],
+    "(HF).": [
+     11
+    ],
+    "Elevated": [
+     12
+    ],
+    "anxiety": [
+     13,
+     41,
+     51,
+     72,
+     151,
+     167,
+     182,
+     200,
+     208,
+     249
+    ],
+    "symptoms": [
+     14,
+     18,
+     52,
+     250
+    ],
+    "may": [
+     15,
+     44,
+     242
+    ],
+    "worsen": [
+     16
+    ],
+    "HF": [
+     17
+    ],
+    "and": [
+     19,
+     53,
+     76,
+     106,
+     149,
+     189,
+     230,
+     251
+    ],
+    "contribute": [
+     20
+    ],
+    "to": [
+     21,
+     67,
+     192
+    ],
+    "decreases": [
+     22
+    ],
+    "in": [
+     23,
+     56,
+     78,
+     253
+    ],
+    "overall": [
+     24
+    ],
+    "quality": [
+     25
+    ],
+    "of": [
+     26,
+     40,
+     63,
+     93,
+     120,
+     131,
+     138,
+     145,
+     152,
+     246
+    ],
+    "life": [
+     27
+    ],
+    "(QOL).": [
+     28
+    ],
+    "Mindfulness": [
+     29,
+     43,
+     241
+    ],
+    "has": [
+     30
+    ],
+    "been": [
+     31
+    ],
+    "associated": [
+     32,
+     164,
+     179,
+     197,
+     210
+    ],
+    "better": [
+     34
+    ],
+    "psychological": [
+     35
+    ],
+    "health": [
+     36
+    ],
+    "lower": [
+     38,
+     166,
+     181,
+     199
+    ],
+    "levels": [
+     39
+    ],
+    "symptoms.": [
+     42
+    ],
+    "be": [
+     45,
+     243
+    ],
+    "a": [
+     46,
+     90,
+     117,
+     244
+    ],
+    "modifiable": [
+     47
+    ],
+    "target": [
+     48
+    ],
+    "for": [
+     49
+    ],
+    "reducing": [
+     50
+    ],
+    "increasing": [
+     54
+    ],
+    "QOL": [
+     55,
+     77,
+     137,
+     214,
+     223,
+     233,
+     252
+    ],
+    "patients": [
+     57,
+     79
+    ],
+    "HF.": [
+     59,
+     82
+    ],
+    "OBJECTIVE:": [
+     60
+    ],
+    "The": [
+     61,
+     111
+    ],
+    "objective": [
+     62
+    ],
+    "this": [
+     64,
+     85,
+     254
+    ],
+    "study": [
+     65
+    ],
+    "is": [
+     66
+    ],
+    "examine": [
+     68
+    ],
+    "the": [
+     69
+    ],
+    "relationships": [
+     70
+    ],
+    "among": [
+     71
+    ],
+    "symptoms,": [
+     73
+    ],
+    "dispositional": [
+     74
+    ],
+    "mindfulness,": [
+     75
+    ],
+    "symptomatic": [
+     81
+    ],
+    "METHODS:": [
+     83
+    ],
+    "In": [
+     84,
+     156
+    ],
+    "cross-sectional": [
+     86
+    ],
+    "study,": [
+     87
+    ],
+    "we": [
+     88
+    ],
+    "conducted": [
+     89
+    ],
+    "secondary": [
+     91
+    ],
+    "analysis": [
+     92
+    ],
+    "baseline": [
+     94
+    ],
+    "data": [
+     95
+    ],
+    "from": [
+     96
+    ],
+    "participants.": [
+     98
+    ],
+    "We": [
+     99
+    ],
+    "performed": [
+     100
+    ],
+    "descriptive": [
+     101
+    ],
+    "statistics,": [
+     102
+    ],
+    "bivariate": [
+     103
+    ],
+    "Pearson": [
+     104
+    ],
+    "correlations,": [
+     105
+    ],
+    "multiple": [
+     107,
+     157
+    ],
+    "linear": [
+     108
+    ],
+    "regression.": [
+     109
+    ],
+    "RESULTS:": [
+     110
+    ],
+    "sample": [
+     112
+    ],
+    "included": [
+     113
+    ],
+    "individuals": [
+     115
+    ],
+    "mean": [
+     118,
+     127,
+     135,
+     142,
+     150
+    ],
+    "age": [
+     119
+    ],
+    "±": [
+     122,
+     133,
+     140,
+     147,
+     154
+    ],
+    "10.5": [
+     123
+    ],
+    "years,": [
+     124
+    ],
+    "89%": [
+     125
+    ],
+    "male,": [
+     126
+    ],
+    "left": [
+     128
+    ],
+    "ejection": [
+     129
+    ],
+    "fraction": [
+     130
+    ],
+    "45.7": [
+     132
+    ],
+    "13.6,": [
+     134
+    ],
+    "total": [
+     136,
+     143,
+     160,
+     213
+    ],
+    "36.9": [
+     139
+    ],
+    "21.7,": [
+     141
+    ],
+    "mindfulness": [
+     144,
+     161,
+     176
+    ],
+    "82.2": [
+     146
+    ],
+    "12.8,": [
+     148
+    ],
+    "4.8": [
+     153
+    ],
+    "2.9.": [
+     155
+    ],
+    "regression": [
+     158
+    ],
+    "analyses,": [
+     159
+    ],
+    "was": [
+     162,
+     177,
+     195,
+     209
+    ],
+    "significantly": [
+     163,
+     178,
+     196
+    ],
+    "(β": [
+     168,
+     183,
+     201,
+     215,
+     224,
+     234
+    ],
+    "=": [
+     169,
+     184,
+     202,
+     216,
+     225,
+     235
+    ],
+    "-0.491,": [
+     170
+    ],
+    "P": [
+     171,
+     186,
+     204,
+     218,
+     227,
+     237
+    ],
+    "<": [
+     172,
+     187,
+     205,
+     219,
+     228,
+     238
+    ],
+    ".01),": [
+     173,
+     188,
+     220,
+     229
+    ],
+    "greater": [
+     174,
+     190,
+     212,
+     221,
+     231
+    ],
+    "observational": [
+     175
+    ],
+    "-0.377,": [
+     185
+    ],
+    "nonreactivity": [
+     191
+    ],
+    "inner": [
+     193
+    ],
+    "experience": [
+     194
+    ],
+    "-0.320,": [
+     203
+    ],
+    ".05).": [
+     206
+    ],
+    "Lower": [
+     207
+    ],
+    "0.488,": [
+     217
+    ],
+    "physical": [
+     222
+    ],
+    "0.381,": [
+     226
+    ],
+    "emotional": [
+     232
+    ],
+    "0.639,": [
+     236
+    ],
+    ".01).": [
+     239
+    ],
+    "CONCLUSIONS:": [
+     240
+    ],
+    "way": [
+     245
+    ],
+    "improving": [
+     247
+    ],
+    "both": [
+     248
+    ],
+    "population.": [
+     255
+    ]
+   },
+   "ids": {
+    "openalex": "https://openalex.org/W2997389544",
+    "doi": "https://doi.org/10.1097/jcn.0000000000000630",
+    "mag": "2997389544",
+    "pmid": "https://pubmed.ncbi.nlm.nih.gov/31904692",
+    "pmcid": "https://www.ncbi.nlm.nih.gov/pmc/articles/7299746"
+   },
+   "type": "article"
+  },
+  {
+   "id": "https://openalex.org/W2523291309",
+   "doi": "https://doi.org/10.1016/j.ctcp.2016.09.008",
+   "display_name": "Effect of ‘Exercise Without Movement’ yoga method on mindfulness, anxiety and depression",
+   "publication_date": "2016-09-22",
+   "publication_year": 2016,
+   "authorships": [
+    {
+     "author_position": "first",
+     "author": {
+      "display_name": "Laura Tolbaños Roche"
+     },
+     "institutions": [
+      {
+       "display_name": "Universidad de La Laguna"
+      }
+     ]
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "display_name": "María Teresa Miró Barrachina"
+     },
+     "institutions": [
+      {
+       "display_name": "Universidad de La Laguna"
+      }
+     ]
+    },
+    {
+     "author_position": "last",
+     "author": {
+      "display_name": "Ignacio Ibáñez Fernández"
+     },
+     "institutions": [
+      {
+       "display_name": "Universidad de La Laguna"
+      }
+     ]
+    }
+   ],
+   "primary_location": {
+    "id": "doi:10.1016/j.ctcp.2016.09.008",
+    "doi": "https://doi.org/10.1016/j.ctcp.2016.09.008",
+    "is_oa": false,
+    "landing_page_url": "https://doi.org/10.1016/j.ctcp.2016.09.008",
+    "pdf_url": null,
+    "source": {
+     "id": "https://openalex.org/S88092858",
+     "display_name": "Complementary Therapies in Clinical Practice",
+     "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Complementary Therapies in Clinical Practice",
+    "raw_type": "journal-article"
+   },
+   "best_oa_location": null,
+   "open_access": {
+    "is_oa": false,
+    "oa_status": "closed",
+    "oa_url": null,
+    "any_repository_has_fulltext": false
+   },
+   "cited_by_count": 19,
+   "abstract_inverted_index": null,
+   "ids": {
+    "openalex": "https://openalex.org/W2523291309",
+    "doi": "https://doi.org/10.1016/j.ctcp.2016.09.008",
+    "mag": "2523291309",
+    "pmid": "https://pubmed.ncbi.nlm.nih.gov/27863603"
+   },
+   "type": "article"
+  }
+ ],
+ "group_by": []
+}

@@ -55,6 +55,8 @@ The costly-to-reverse decisions also have an ADR in [`docs/adr/`](../adr/README.
 | 45 | **Added in the design pass (confirmed 2026-12-05):** the search stream also carries `summary.unavailable` (implements 30), `findings` (implements 6) and `error` (closes the stream cleanly). See ADR-0003 |
 | 46 | **Added in the design pass (confirmed 2026-12-05):** recommendation reasons count against the app-wide daily cap only, not the user's quota, and are cached 7 days with the picks. See ADR-0005 |
 | 47 | **Added in the design pass (confirmed 2026-12-05):** the spend guard fails closed: if Redis is unreachable, AI calls are denied. See ADR-0006 |
+| 48 | **Design approved (2026-12-05):** the product owner approved the Claude Design handoff `design_handoff_academicel_landing_search/`: landing **2a** (layout 1a plus motion) and search **2b** (layout 1c plus the live stream). The design gate in 02-plan is passed; UI PRs follow that handoff. Only desktop (1280 px) was designed, so mobile and dark mode reflow from it |
+| 49 | **Added in PR 0.2 (2026-12-05):** search cache keys hash the normalized, lowercased query (`search:v1:{sha256}`), so no query text sits in Redis keys (extends D17). A search is cached only when no source failed, so an outage is not served for 24 h |
 
 **Open inputs:** none. The AI spend ceiling is set by D40: $5 prepaid Anthropic credit, auto-reload off.
 

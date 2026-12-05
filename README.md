@@ -42,7 +42,6 @@ Open [http://localhost:3000](http://localhost:3000)
 |----------|----------|-------------|
 | `ANTHROPIC_API_KEY` | Recommended | Claude AI for summaries & chat |
 | `YOUTUBE_API_KEY` | Optional | YouTube video results |
-| `SEMANTIC_SCHOLAR_API_KEY` | Optional | Higher SS API rate limits |
 | `TAVILY_API_KEY` | Optional | Enhanced web search |
 
 **Without API keys:** Works with rich demo data for development.

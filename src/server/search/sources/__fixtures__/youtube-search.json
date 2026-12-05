@@ -1,0 +1,41 @@
+{
+  "kind": "youtube#searchListResponse",
+  "etag": "fixture",
+  "regionCode": "US",
+  "pageInfo": { "totalResults": 1000000, "resultsPerPage": 2 },
+  "items": [
+    {
+      "kind": "youtube#searchResult",
+      "etag": "fixture-1",
+      "id": { "kind": "youtube#video", "videoId": "aBcD3fGh1Jk" },
+      "snippet": {
+        "publishedAt": "2023-04-11T15:00:12Z",
+        "channelId": "UCfixture000000000000001",
+        "title": "Mindfulness &amp; Anxiety: What the Evidence Says",
+        "description": "A lecture on randomised trials of mindfulness-based therapy &#39;MBCT&#39;.",
+        "thumbnails": {
+          "default": { "url": "https://i.ytimg.com/vi/aBcD3fGh1Jk/default.jpg", "width": 120, "height": 90 },
+          "medium": { "url": "https://i.ytimg.com/vi/aBcD3fGh1Jk/mqdefault.jpg", "width": 320, "height": 180 },
+          "high": { "url": "https://i.ytimg.com/vi/aBcD3fGh1Jk/hqdefault.jpg", "width": 480, "height": 360 }
+        },
+        "channelTitle": "Example University",
+        "liveBroadcastContent": "none",
+        "publishTime": "2023-04-11T15:00:12Z"
+      }
+    },
+    {
+      "kind": "youtube#searchResult",
+      "etag": "fixture-2",
+      "id": { "kind": "youtube#channel", "channelId": "UCfixture000000000000002" },
+      "snippet": {
+        "publishedAt": "2020-01-01T00:00:00Z",
+        "channelId": "UCfixture000000000000002",
+        "title": "A channel, not a video",
+        "description": "",
+        "thumbnails": {},
+        "channelTitle": "Some Channel",
+        "liveBroadcastContent": "none"
+      }
+    }
+  ]
+}

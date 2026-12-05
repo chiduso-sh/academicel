@@ -148,7 +148,7 @@ sequenceDiagram
 
 | Cache | Key | TTL |
 |---|---|---|
-| Search results | `search:v{RANKING_VERSION}:{normalized q}:{filters hash}` | 24 h |
+| Search results | `search:v{version}:{sha256(normalized q)}`, plus a filters hash once filters exist (D49) | 24 h, only when no source failed |
 | Recommended picks + reasons | `rec:v{RANKING_VERSION}:p{PROMPT_VERSION}:{normalized q}:{filters hash}` | 7 days |
 | Summary + follow-ups | `sum:p{PROMPT_VERSION}:{model}:{normalized q}:{top-5 ids in order}` | 24 h |
 | Landing examples | Same keys, written by a weekly Vercel Cron job for the 8 example prompts | refreshed weekly |
