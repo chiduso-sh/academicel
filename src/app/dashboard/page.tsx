@@ -18,6 +18,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useSearchStore } from "@/store/useSearchStore";
 import { formatDate, cn } from "@/lib/utils";
 import { APP_NAME } from "@/lib/constants";
+import type { SearchResult } from "@/types";
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -419,7 +420,7 @@ export default function DashboardPage() {
   );
 }
 
-function SavedResourceCard({ resource }: { resource: { id: string; result: any; savedAt: Date } }) {
+function SavedResourceCard({ resource }: { resource: { id: string; result: SearchResult; savedAt: Date } }) {
   const { result } = resource;
   const Icon = result.sourceType === "video" ? PlayCircle : result.sourceType === "paper" ? FileText : Globe;
 
@@ -440,7 +441,7 @@ function SavedResourceCard({ resource }: { resource: { id: string; result: any; 
             {result.title}
           </p>
           <p className="text-xs text-muted-foreground mt-0.5">
-            {result.authors?.map((a: any) => a.name).join(", ")} · {result.source}
+            {result.authors?.map((a) => a.name).join(", ")} · {result.source}
           </p>
           {result.summary && (
             <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{result.summary}</p>
