@@ -55,7 +55,7 @@ Summary:`;
 
 export async function* streamAIChat(
   message: string,
-  history: AIMessage[]
+  history: Pick<AIMessage, "role" | "content">[]
 ): AsyncGenerator<string> {
   const apiKey = process.env.ANTHROPIC_API_KEY;
 

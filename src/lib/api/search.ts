@@ -106,10 +106,10 @@ async function searchSemanticScholar(query: string): Promise<SearchResult[]> {
   if (!res.ok) return [];
   const data = await res.json();
 
-  return (data.data || []).slice(0, 5).map((paper: any) => ({
+  return ((data.data || []) as SemanticScholarPaper[]).slice(0, 5).map((paper) => ({
     id: generateId(),
     title: paper.title || "Untitled",
-    authors: (paper.authors || []).map((a: any) => ({ name: a.name })),
+    authors: (paper.authors || []).map((a) => ({ name: a.name })),
     abstract: paper.abstract || "",
     summary: paper.abstract?.slice(0, 300) || "",
     url: paper.url || `https://www.semanticscholar.org/paper/${paper.paperId}`,
@@ -125,6 +125,32 @@ async function searchSemanticScholar(query: string): Promise<SearchResult[]> {
   }));
 }
 
+// Minimal shapes of the provider responses this file reads. Phase 0 PR 0.2
+// replaces these adapters with Zod-validated ones.
+interface SemanticScholarPaper {
+  paperId: string;
+  title?: string;
+  authors?: { name: string }[];
+  abstract?: string;
+  url?: string;
+  year?: number;
+  citationCount?: number;
+  openAccessPdf?: { url?: string };
+  venue?: string;
+  externalIds?: { DOI?: string };
+}
+
+interface YouTubeSearchItem {
+  id: { videoId: string };
+  snippet: {
+    title: string;
+    channelTitle: string;
+    description?: string;
+    publishedAt?: string;
+    thumbnails?: { high?: { url: string }; default?: { url: string } };
+  };
+}
+
 async function searchYouTube(query: string): Promise<SearchResult[]> {
   const apiKey = process.env.YOUTUBE_API_KEY;
   if (!apiKey) return getMockYouTubeResults(query);
@@ -135,7 +161,7 @@ async function searchYouTube(query: string): Promise<SearchResult[]> {
   if (!res.ok) return getMockYouTubeResults(query);
 
   const data = await res.json();
-  return (data.items || []).map((item: any) => ({
+  return ((data.items || []) as YouTubeSearchItem[]).map((item) => ({
     id: generateId(),
     title: item.snippet.title,
     authors: [{ name: item.snippet.channelTitle }],

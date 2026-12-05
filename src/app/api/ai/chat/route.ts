@@ -1,17 +1,16 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { streamAIChat } from "@/lib/api/ai";
-import type { AIMessage } from "@/types";
+import { parseChatBody } from "@/server/ai/schema";
+import { badRequest, readJson, withRequest } from "@/server/shared/request";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-export async function POST(request: NextRequest) {
-  const body = await request.json();
-  const { message, history = [] } = body as { message: string; history: AIMessage[] };
-
-  if (!message?.trim()) {
-    return NextResponse.json({ error: "Message is required" }, { status: 400 });
-  }
+export const POST = withRequest("/api/ai/chat", async (request, { log, annotate }) => {
+  const parsed = parseChatBody(await readJson(request));
+  if (!parsed.ok) return badRequest(parsed.error);
+  const { message, history } = parsed.value;
+  annotate({ historyTurns: history.length, messageChars: message.length });
 
   const encoder = new TextEncoder();
   let isClosed = false;
@@ -29,6 +28,7 @@ export async function POST(request: NextRequest) {
           controller.close();
         }
       } catch (error) {
+        log.error("chat_stream_failed", { error: error instanceof Error ? error : String(error) });
         if (!isClosed) {
           const errMsg = `data: ${JSON.stringify({ text: "\n\nSorry, I encountered an error. Please try again." })}\n\n`;
           controller.enqueue(encoder.encode(errMsg));
@@ -49,4 +49,4 @@ export async function POST(request: NextRequest) {
       Connection: "keep-alive",
     },
   });
-}
+});

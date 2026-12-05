@@ -20,10 +20,14 @@ export function SearchBar({ onSearch }: { onSearch?: (q: string) => void }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const q = searchParams.get("q");
-    if (q) setValue(q);
-  }, [searchParams]);
+  // Keep the input in step with ?q= when the URL changes (back/forward, a new
+  // search). Adjusting state during render avoids a setState-in-effect loop.
+  const urlQuery = searchParams.get("q");
+  const [syncedQuery, setSyncedQuery] = useState(urlQuery);
+  if (urlQuery !== syncedQuery) {
+    setSyncedQuery(urlQuery);
+    if (urlQuery) setValue(urlQuery);
+  }
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
