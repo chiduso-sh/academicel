@@ -1,6 +1,6 @@
 # 0005 · Phase 0.3: one streamed search
 
-**PR:** pending, Phase 0, PR 0.3 (stacked on 0.2) · **Date:** 2026-12-05
+**PR:** [#5](https://github.com/chiduso-sh/academicel/pull/5), Phase 0, PR 0.3 (stacked on #4) · **Date:** 2026-12-05
 
 ## The problem
 
