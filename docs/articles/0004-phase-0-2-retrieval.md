@@ -1,6 +1,6 @@
 # 0004 · Phase 0.2: retrieval from OpenAlex, arXiv and YouTube
 
-**PR:** pending, Phase 0, PR 0.2 · **Date:** 2026-12-05
+**PR:** [#4](https://github.com/chiduso-sh/academicel/pull/4), Phase 0, PR 0.2 (stacked on #3) · **Date:** 2026-12-05
 
 ## The problem
 
