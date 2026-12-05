@@ -2,7 +2,9 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import type { Logger } from "../shared/logger";
-import { sourceIdSchema, workSchema } from "./work";
+import { sourceStatusSchema, workSchema, type SourceStatus } from "@/types/search";
+
+export type { SourceStatus };
 
 /**
  * The 24 h search cache (03-architecture "Caching", ADR-0001 §6).
@@ -23,16 +25,6 @@ export interface CacheStore {
   get(key: string): Promise<unknown>;
   set(key: string, value: unknown, options: { ex: number }): Promise<unknown>;
 }
-
-export const sourceStatusSchema = z.object({
-  source: sourceIdSchema,
-  status: z.enum(["ok", "failed", "skipped"]),
-  count: z.number().int().nonnegative(),
-  ms: z.number().nonnegative(),
-});
-
-/** Matches the `source:done` event of the streamed contract (ADR-0003). */
-export type SourceStatus = z.infer<typeof sourceStatusSchema>;
 
 const cachedSearchSchema = z.object({
   works: z.array(workSchema),

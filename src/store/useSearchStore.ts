@@ -3,17 +3,14 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { SearchResult, SearchFilters, AIMessage, Collection, SavedResource } from "@/types";
+import type { SearchEvent } from "@/types/search";
+import { emptySearch, reduceSearchEvent, startSearchState, type SearchSlice } from "./search-events";
 
-interface SearchState {
-  // Search
-  query: string;
-  results: SearchResult[];
-  isLoading: boolean;
-  isStreaming: boolean;
-  aiSummary: string;
+interface SearchState extends SearchSlice {
+  // Search: the streamed fields come from SearchSlice (search-events.ts).
+  /** Filled by model-generated follow-ups in Phase 1; empty until then. */
   followUpQuestions: string[];
   relatedTopics: string[];
-  totalCount: number;
   filters: SearchFilters;
   recentSearches: string[];
 
@@ -33,14 +30,12 @@ interface SearchState {
 
   // Actions
   setQuery: (query: string) => void;
-  setResults: (results: SearchResult[]) => void;
-  setLoading: (loading: boolean) => void;
-  setStreaming: (streaming: boolean) => void;
-  setAiSummary: (summary: string) => void;
-  appendAiSummary: (chunk: string) => void;
-  setFollowUpQuestions: (questions: string[]) => void;
-  setRelatedTopics: (topics: string[]) => void;
-  setTotalCount: (count: number) => void;
+  /** Clear the previous search and start loading `query`. */
+  startSearch: (query: string) => void;
+  /** Fold one stream event into the search state. */
+  applySearchEvent: (event: SearchEvent) => void;
+  /** A request-level failure (bad input, network), outside the stream. */
+  setSearchError: (message: string) => void;
   setFilters: (filters: Partial<SearchFilters>) => void;
   addRecentSearch: (query: string) => void;
   clearRecentSearches: () => void;
@@ -66,14 +61,9 @@ interface SearchState {
 export const useSearchStore = create<SearchState>()(
   persist(
     (set, get) => ({
-      query: "",
-      results: [],
-      isLoading: false,
-      isStreaming: false,
-      aiSummary: "",
+      ...emptySearch,
       followUpQuestions: [],
       relatedTopics: [],
-      totalCount: 0,
       filters: {},
       recentSearches: [],
       messages: [],
@@ -86,15 +76,9 @@ export const useSearchStore = create<SearchState>()(
       theme: "system",
 
       setQuery: (query) => set({ query }),
-      setResults: (results) => set({ results }),
-      setLoading: (isLoading) => set({ isLoading }),
-      setStreaming: (isStreaming) => set({ isStreaming }),
-      setAiSummary: (aiSummary) => set({ aiSummary }),
-      appendAiSummary: (chunk) =>
-        set((state) => ({ aiSummary: state.aiSummary + chunk })),
-      setFollowUpQuestions: (followUpQuestions) => set({ followUpQuestions }),
-      setRelatedTopics: (relatedTopics) => set({ relatedTopics }),
-      setTotalCount: (totalCount) => set({ totalCount }),
+      startSearch: (query) => set({ ...startSearchState(query), followUpQuestions: [], relatedTopics: [] }),
+      applySearchEvent: (event) => set((state) => reduceSearchEvent(state, event)),
+      setSearchError: (error) => set({ isLoading: false, isStreaming: false, error }),
       setFilters: (filters) =>
         set((state) => ({ filters: { ...state.filters, ...filters } })),
       addRecentSearch: (query) =>
@@ -161,16 +145,7 @@ export const useSearchStore = create<SearchState>()(
       setCommandPaletteOpen: (commandPaletteOpen) => set({ commandPaletteOpen }),
       setTheme: (theme) => set({ theme }),
 
-      resetSearch: () =>
-        set({
-          results: [],
-          aiSummary: "",
-          followUpQuestions: [],
-          relatedTopics: [],
-          totalCount: 0,
-          isLoading: false,
-          isStreaming: false,
-        }),
+      resetSearch: () => set((state) => ({ ...emptySearch, query: state.query, followUpQuestions: [], relatedTopics: [] })),
     }),
     {
       name: "academicel-store",

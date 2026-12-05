@@ -1,44 +1,11 @@
 import "server-only";
-import { z } from "zod";
 
 /**
- * The one shape every source maps to (design brief §7, ADR-0001).
- *
- * It is a Zod schema, not just a type, because works also come back from the
- * Redis cache, which counts as outside input (D25): a cached entry written by
- * an older deploy must be re-checked before use.
+ * Helpers for building `Work` records. The schema itself lives in
+ * `src/types/search.ts`, shared with the client (ADR-0003).
  */
 
-export const SOURCE_IDS = ["openalex", "arxiv", "youtube"] as const;
-export const sourceIdSchema = z.enum(SOURCE_IDS);
-export type SourceId = z.infer<typeof sourceIdSchema>;
-
-export const workSchema = z.object({
-  /** Stable across requests: `openalex:W123`, `arxiv:2401.01234`, `youtube:<videoId>`. */
-  id: z.string().min(1),
-  openAlexId: z.string().optional(),
-  doi: z.string().optional(),
-  pmid: z.string().optional(),
-  arxivId: z.string().optional(),
-  title: z.string().min(1),
-  authors: z.array(z.object({ name: z.string(), affiliation: z.string().optional() })),
-  abstract: z.string().optional(),
-  url: z.string(),
-  source: sourceIdSchema,
-  sourceType: z.enum(["paper", "article", "video", "lecture"]),
-  publishedDate: z.string().optional(),
-  venue: z.string().optional(),
-  citationCount: z.number().int().nonnegative().optional(),
-  isOpenAccess: z.boolean().optional(),
-  pdfUrl: z.string().optional(),
-  thumbnailUrl: z.string().optional(),
-  videoId: z.string().optional(),
-  channelName: z.string().optional(),
-  duration: z.string().optional(),
-  viewCount: z.number().int().nonnegative().optional(),
-});
-
-export type Work = z.infer<typeof workSchema>;
+export { SOURCE_IDS, sourceIdSchema, workSchema, type SourceId, type Work } from "@/types/search";
 
 /** Abstracts are capped so one long record can't bloat the cache or a prompt. */
 export const ABSTRACT_MAX_CHARS = 4000;

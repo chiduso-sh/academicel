@@ -1,8 +1,11 @@
 import type { SearchResult, AIMessage } from "@/types";
 
+/** What the summary reads from each result; a `Work` satisfies it. Phase 0.4 rewrites this module. */
+type SummarySource = Pick<SearchResult, "title" | "authors" | "source" | "sourceType" | "summary" | "abstract">;
+
 export async function generateAISummary(
   query: string,
-  results: SearchResult[]
+  results: readonly SummarySource[]
 ): Promise<string> {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) return generateMockSummary(query, results);
@@ -136,7 +139,7 @@ Be precise, cite sources when possible, and structure your responses clearly wit
   }
 }
 
-function generateMockSummary(query: string, results: SearchResult[]): string {
+function generateMockSummary(query: string, results: readonly SummarySource[]): string {
   const topResult = results[0];
   const paperCount = results.filter((r) => r.sourceType === "paper").length;
   const videoCount = results.filter((r) => r.sourceType === "video").length;
