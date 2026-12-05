@@ -1,0 +1,7 @@
+# Articles
+
+One short explainer per pull request, numbered in order. Read these instead of the diff.
+
+| # | Article | PR |
+|---|---|---|
+| 0001 | [Architecture decisions, ADRs and the updated SDLC docs](0001-architecture-decisions-and-adrs.md) | TBD |
