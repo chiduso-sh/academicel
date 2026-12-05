@@ -4,4 +4,4 @@ One short explainer per pull request, numbered in order. Read these instead of t
 
 | # | Article | PR |
 |---|---|---|
-| 0001 | [Architecture decisions, ADRs and the updated SDLC docs](0001-architecture-decisions-and-adrs.md) | TBD |
+| 0001 | [Architecture decisions, ADRs and the updated SDLC docs](0001-architecture-decisions-and-adrs.md) | [#1](https://github.com/chiduso-sh/academicel/pull/1) |

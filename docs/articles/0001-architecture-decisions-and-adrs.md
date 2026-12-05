@@ -1,6 +1,6 @@
 # 0001 · Architecture decisions, ADRs and the updated SDLC docs
 
-**PR:** docs only, no code changes · **Date:** 2026-12-05
+**PR:** [#1](https://github.com/chiduso-sh/academicel/pull/1), docs only, no code changes · **Date:** 2026-12-05
 
 ## The problem
 
